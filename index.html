@@ -55,6 +55,8 @@ button{cursor:pointer}
 .hero .lbl{font-size:13px;opacity:.8}
 .hero .val{font:700 clamp(36px,10vw,52px)/1.05 "Space Grotesk",sans-serif;margin:4px 0 10px;letter-spacing:-.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.recon{margin-top:10px;font-size:12.5px;line-height:1.45;background:rgba(0,0,0,.16);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 14px}.recon b{font-weight:600}.recon .ok{color:#3ddc97}.recon .warn{color:#ffd166}
+.bankgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip{background:rgba(255,255,255,.13);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.3}
 .chip b{display:block;font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
 .chip .pos{color:#7dffc4}.chip .neg{color:#ffb3ae}
@@ -252,6 +254,7 @@ nav.tabs a.on{color:var(--brand)}
   <div class="lbl">DekaBank Depot · 260•••972 · Jannik Frahm</div>
   <div class="val" id="heroVal">–</div>
   <div class="chips" id="heroChips"></div>
+  <div class="recon" id="heroRecon"></div>
   <div class="mstat" id="mktStat"></div>
 </div></section>
 
@@ -299,7 +302,7 @@ nav.tabs a.on{color:var(--brand)}
   <div class="filters" id="fFund"></div>
   <div class="filters" id="fType"></div>
   <div id="ordList"></div>
-  <p class="small mute">„Betrag“ ist die tatsächliche Lastschrift. Der Kostenanteil ist aus deinen Orders zurückgerechnet: Jeder Betrag teilt sich exakt in Anlage + 3,75 % (GlobalChampions), + 5,25 % (Global Technology) bzw. + 1 % (MSCI World ETF).</p>
+  <p class="small mute">„Betrag“ ist die tatsächliche Lastschrift, abgeglichen mit deinen Kontoumsätzen: Bei GlobalChampions und Global Technology wurde genau der Anlagebetrag abgebucht (6.000 € bzw. 125 €) – als Mitarbeiter zahlst du keinen Ausgabeaufschlag. Die Depotübersicht weist den Ausgabepreis inkl. Aufschlag aus und zeigt deshalb höhere Beträge. Beim MSCI World ETF sind ≈ 1 % Kaufkosten aus den Depotdaten zurückgerechnet.</p>
 </section>
 
 <section class="view" id="v-markt">
@@ -407,6 +410,14 @@ nav.tabs a.on{color:var(--brand)}
     <div class="status small mute" id="mailStatus"></div>
   </div>
   <div class="card">
+    <h2>Abgleich mit der Deka-App</h2>
+    <p class="small mute" style="margin-top:-4px">Trage ein, was die Sparkassen-/Deka-App oben anzeigt. Die App vergleicht dann ihren Wert damit und kann den GlobalChampions-Kurs (für den es keinen Börsen-Echtzeitkurs gibt) aus dem Gesamtwert zurückrechnen.</p>
+    <div class="bankgrid"><div><label class="f" for="bkV">Gesamtwert (€)</label><input type="text" inputmode="decimal" id="bkV" placeholder="14.358,49"></div>
+    <div><label class="f" for="bkP">Differenz zum Vortag (€)</label><input type="text" inputmode="decimal" id="bkP" placeholder="216,84"></div></div>
+    <div class="btns"><button class="btn" id="bkSave">Bankstand übernehmen</button><button class="btn ghost" id="bkCal">GlobalChampions-Kurs daraus ableiten</button></div>
+    <div class="status small mute" id="bkStatus"></div>
+  </div>
+  <div class="card">
     <h2>Offiziellen Kurs nachtragen</h2>
     <p class="small mute" style="margin-top:-4px">Zeigt die Sparkassen-App einen neuen Rücknahmepreis, hier eintragen – Schätzung und Kurven richten sich dann daran aus.</p>
     <div id="manualList"></div>
@@ -416,7 +427,7 @@ nav.tabs a.on{color:var(--brand)}
     <div class="btns" style="margin-top:0"><button class="btn ghost" id="clearSnaps">Live-Verlauf löschen</button><button class="btn ghost" id="clearManual">Nachgetragene Kurse löschen</button></div>
     <div class="status small mute" id="dataStatus"></div>
     <h3 style="margin-top:16px">Quellen</h3>
-    <p class="small mute" style="margin:0">Bestände, Orders, Einstandskurse: deine Deka-Screenshots vom 26.11.2026. Fondsinhalte: GlobalChampions Top 10 aktuell (Yahoo Finance/extraETF), übrige Werte aus dem Jahresbericht 30.11.2025, skaliert; Global Technology Top 10 Fidelity-Factsheet 30.09.2026, weitere Werte aus früheren Factsheets; MSCI World: Top 60 des iShares MSCI World ETF vom 24.11.2026 (gleicher Index). Analysten: stockanalysis.com/S&amp;P Global. Kurse ohne Live-Daten: Schlusskurse 25.11.2026. Live: Finnhub, Historie: Twelve Data. Keine Anlageberatung.</p>
+    <p class="small mute" style="margin:0">Bestände, Orders, Einstandskurse: deine Deka-Screenshots vom 26.11.2026; Gesamtwert und Vortag: Deka-App 30.11.2026, 18:48. Kurse: Global Technology 93,22 € (Rücknahmepreis 27.11., finanzen.net), MSCI World ETF 43,61 € (Börse Stuttgart 27.11.), GlobalChampions 436,80 € aus dem Bank-Gesamtwert zurückgerechnet. Fondsinhalte: GlobalChampions Top 10 aktuell (Yahoo Finance/extraETF), übrige Werte aus dem Jahresbericht 30.11.2025, skaliert; Global Technology Top 10 Fidelity-Factsheet 30.09.2026, weitere Werte aus früheren Factsheets; MSCI World: Top 60 des iShares MSCI World ETF vom 24.11.2026 (gleicher Index). Analysten: stockanalysis.com/S&amp;P Global. Kurse ohne Live-Daten: Schlusskurse 25.11.2026. Live: Finnhub, Historie: Twelve Data. Keine Anlageberatung.</p>
   </div>
 </section>
 </main>
@@ -489,7 +500,8 @@ nav.tabs a.on{color:var(--brand)}
 <script>
 {
 /* ======================= 1. DATEN ======================= */
-const BANK={asOf:'26.11.2026',prevAbs:-189.39,prevPct:-1.34};
+const BANK0={asOf:'30.11.2026',time:'18:48',v:14358.49,inv:14659.73,prevAbs:216.84,prevPct:1.53,src:'Screenshot Deka-App'};
+let BANK={...BANK0};
 const SECN={T:'Technologie',K:'Kommunikation',Z:'Zykl. Konsum',G:'Gesundheit',F:'Finanzen',I:'Industrie',B:'Basiskonsum',E:'Energie',R:'Rohstoffe',V:'Versorger',M:'Immobilien'};
 const CTRY={US:'USA',TW:'Taiwan',KR:'Südkorea',NL:'Niederlande',DE:'Deutschland',FR:'Frankreich',GB:'Großbritannien',CH:'Schweiz',JP:'Japan',CN:'China',IN:'Indien',BR:'Brasilien',CA:'Kanada',BE:'Belgien',LU:'Luxemburg',ES:'Spanien',DK:'Dänemark',AU:'Australien',SA:'Saudi-Arabien',SE:'Schweden',IE:'Irland',MX:'Mexiko',UY:'Uruguay',HK:'Hongkong'};
 // [Schlüssel, Name, Branche, Land, Finnhub-Symbol (US-Börse) oder '']
@@ -534,18 +546,18 @@ const FID_REST=[['ERIC',2.5,'31.05.2026'],['ASMPT',2.1,'30.06.2026'],['NFLX',2.0
 const ETF_ALL=[['AAPL',6.09],['NVDA',4.18],['MSFT',4.10],['AMZN',2.86],['GOOGL',3.43],['AVGO',1.59],['META',1.52],['LLY',1.32],['TSLA',1.29],['JPM',0.99],['BRKB',0.95],['MU',0.83],['V',0.81],['AMD',0.79],['JNJ',0.78],['XOM',0.77],['WMT',0.68],['ABBV',0.62],['MA',0.62],['ASML',0.60],['COST',0.57],['PG',0.47],['CVX',0.45],['KO',0.44],['CSCO',0.43],['HD',0.41],['PLTR',0.41],['MRK',0.41],['ROG',0.40],['GE',0.39],['BAC',0.37],['UNH',0.36],['PM',0.34],['PANW',0.33],['NVS',0.33],['AZN',0.32],['HSBC',0.32],['SHEL',0.32],['NESN',0.31],['RTX',0.31],['RY',0.31],['TMO',0.30],['AMAT',0.30],['AMGN',0.30],['CAT',0.29],['WFC',0.29],['NFLX',0.29],['LRCX',0.29],['INTC',0.28],['LIN',0.28],['TXN',0.28],['GS',0.28],['GILD',0.26],['IBM',0.26],['DIS',0.25],['MUFG',0.25],['SAP',0.25],['CRWD',0.25],['SIE',0.24]];
 const FUNDS=[
  {id:'gc',name:'Deka-GlobalChampions CF',short:'GlobalChampions',isin:'DE000DK0ECU8',wkn:'DK0ECU',kind:'Aktiv gemanagter Aktienfonds · Welt',col:'var(--c1)',aa:.0375,costLbl:'Ausgabeaufschlag',ter:1.45,
-  shares:14.32,price:431.17,pdate:'2026-11-26',venue:'Außerbörslich · Rücknahmepreis',avg:453.91,plan:{amt:125,debit:129.69,day:15,lbl:'Sparplan'},equity:97.42,positions:142,
-  proxy:'ACWI',proxyName:'iShares MSCI ACWI (Weltaktien)',core:GC_TOP,extra:[],
+  shares:14.32,price:436.80,pdate:'2026-11-27',derived:'aus dem Bank-Gesamtwert vom 30.11. 18:48 abgeleitet',venue:'Außerbörslich · Rücknahmepreis',avg:453.91,plan:{amt:125,debit:125,day:15,lbl:'Sparplan'},staff:true,equity:97.42,positions:142,
+  proxy:'ACWI',proxyName:'iShares MSCI ACWI (Weltaktien)',core:GC_TOP,extra:[['2026-11-26',431.17]],
   sect:{T:28.8,K:13.1,Z:14.2,G:11.5,F:10.2,I:4.4,B:5.6,E:6.7,R:2.8},reg:{US:61.8,EU:15.4,AS:13.9,JP:2.4,OT:6.5},
   src:'Top 10 aktuell (Yahoo Finance/extraETF). Übrige Werte aus dem Jahresbericht vom 30.11.2025 – ihr Gewicht ist auf die heutige Aktienquote von 97,42 % hochgerechnet, einzelne Werte können inzwischen verkauft sein.'},
  {id:'fid',name:'Fidelity Funds – Global Technology Fund A-DIST-EUR',short:'Global Technology',isin:'LU0099574567',wkn:'921800',kind:'Aktiv gemanagter Technologiefonds · Welt',col:'var(--c2)',aa:.0525,costLbl:'Ausgabeaufschlag',ter:1.89,
-  shares:69.154,price:88.37,pdate:'2026-11-25',venue:'Außerbörslich · Rücknahmepreis',avg:93.99,plan:{amt:125,debit:131.56,day:15,lbl:'Sparplan'},equity:96.67,positions:98,
-  proxy:'IXN',proxyName:'iShares Global Tech ETF',core:FID_TOP,extra:[['2026-10-01',96.81]],
+  shares:69.154,price:93.22,pdate:'2026-11-27',venue:'Außerbörslich · Rücknahmepreis',avg:93.99,plan:{amt:125,debit:125,day:15,lbl:'Sparplan'},staff:true,equity:96.67,positions:98,
+  proxy:'IXN',proxyName:'iShares Global Tech ETF',core:FID_TOP,extra:[['2026-10-01',96.81],['2026-11-25',88.37]],
   sect:{T:69.33,K:14.54,Z:6.67,I:4.22,M:2.73,R:1.14,F:0.79,E:0.59},reg:{US:53.5,EU:8.6,AS:20.8,JP:3.7,OT:13.4},
   src:'Top 10 laut Fidelity-Factsheet vom 30.09.2026 (98 Aktien insgesamt). Fidelity veröffentlicht monatlich nur die Top 10 – darunter Werte, die zu früheren Stichtagen in den Top 10 standen (Datum jeweils angegeben).'},
  {id:'etf',name:'Deka MSCI World UCITS ETF',short:'MSCI World ETF',isin:'DE000ETFL508',wkn:'ETFL50',kind:'Passiver Indexfonds (ETF) · MSCI World',col:'var(--c3)',aa:.01,costLbl:'Kaufkosten',ter:0.30,
-  shares:37.994,price:43.146,pdate:'2026-11-26',ptime:'2026-11-26T18:47:24Z',venue:'gettex · Börsenkurs',avg:43.69,plan:{amt:40,debit:40.40,day:14,lbl:'VL-Vertrag'},equity:99.7,positions:1281,
-  proxy:'URTH',proxyName:'iShares MSCI World ETF (US-Börse, gleicher Index)',core:ETF_ALL.slice(0,10),extra:[['2026-08-03',43.43],['2026-10-05',44.831]],
+  shares:37.994,price:43.61,pdate:'2026-11-27',ptime:'2026-11-27T16:30:11Z',venue:'Börse Stuttgart · Börsenkurs',avg:43.69,plan:{amt:40,debit:40.40,day:14,lbl:'VL-Vertrag'},equity:99.7,positions:1281,
+  proxy:'URTH',proxyName:'iShares MSCI World ETF (US-Börse, gleicher Index)',core:ETF_ALL.slice(0,10),extra:[['2026-08-03',43.43],['2026-10-05',44.831],['2026-11-26',43.146]],
   lots:[['00','VL-Unterdepot',3.62],['01','Einmalanlage',34.374]],
   sect:{T:27.36,F:16.53,I:10.85,G:10.70,Z:9.28,K:7.53,B:5.78,E:4.18,R:3.15,V:2.65,M:1.70},reg:{US:72.73,EU:11.47,AS:0,JP:5.59,OT:10.21},
   src:'Top 60 des MSCI World laut iShares MSCI World ETF vom 24.11.2026 (bildet denselben Index ab wie dein Deka-ETF). Die übrigen rund 1.220 Werte machen zusammen etwa 41 % aus.'}
@@ -588,7 +600,7 @@ const AN={
  NFLX:['Buy',51,84.55,57,126,[13.15,10.71],[41.16,5.60],'20.11.']};
 const NOTE={NVDA:'Am 20.11. an einem Tag −14 %, rund 40 % unter dem Oktober-Hoch; CEO Jensen Huang trat am 12.11. zurück.',ORCL:'Neues 52-Wochen-Tief bei 99,34 $ am 25.11.; Sorgen um Schulden für KI-Rechenzentren.',TXN:'+4,55 % am 25.11. nach branchenweitem Rückgang am Vortag.',TSM:'Kurs der US-Aktie (ADR).',SMSN:'Börse Seoul, umgerechnet; nicht im Live-Feed.'};
 const NEWS=[
- ['Thanksgiving','US-Börsen sind heute (26.11.) geschlossen, Freitag ist ein verkürzter Handelstag bis 19:00 Uhr deutscher Zeit. Live-Ticks kommen erst wieder Freitag ab 15:30 Uhr.'],
+ ['Erholung','Tech-Werte haben sich nach Thanksgiving kräftig erholt: Der offizielle Preis des Global Technology Fund stieg von 88,37 € (25.11.) auf 93,22 € (27.11.), gut +5 %. Laut Deka-App lag dein Depot am 30.11. um 18:48 bei 14.358,49 €, +216,84 € zum Vortag.'],
  ['Tech-Korrektur','NVIDIA fiel allein am 20.11. um 14 % und liegt rund 40 % unter dem Oktober-Hoch; nach dem Rücktritt von CEO Jensen Huang am 12.11. führt Finanzchefin Colette Kress übergangsweise. Über alle drei Fonds steckt rund ein Fünftel deines Depots in Halbleiter- und Chipwerten.'],
  ['Oracle','Neues 52-Wochen-Tief am 25.11. – der Markt sorgt sich um die Verschuldung für KI-Rechenzentren. Oracle steckt mit gut 2 % im Global Technology Fund.'],
  ['Euro schwach','EZB-Referenzkurs 1,0975 $ (26.11.), nahe dem tiefsten Stand seit April 2025. Für dich als Euro-Anleger mit rund 60 % US-Aktien ist das ein Polster – Dollar-Werte sind in Euro mehr wert.'],
@@ -628,6 +640,7 @@ function valAt(s,t){if(!s||!s.length||t<s[0][0])return null;let lo=0,hi=s.length
 const CFG={key:LS.get('key',''),ivl:LS.get('ivl',60),td:LS.get('td',''),mail:LS.get('mail','')};
 if(CFG.ivl<30)CFG.ivl=30;
 let MAN=LS.get('manual',{});
+{const sb=LS.get('bank',null);if(sb&&sb.at>Date.parse('2026-11-30T17:48:00Z'))BANK={...BANK0,...sb,src:'von dir eingetragen'}}
 let SNAP=LS.get('snaps2',[]);        // [t, depot, gc, fid, etf]
 let Q=LS.get('quotes',{});           // {SYM:{c,dp,pc,t,at}}
 let REC=LS.get('recs',{});           // {SYM:{sb,b,h,s,ss,at}}
@@ -639,10 +652,12 @@ const tdState={busy:false,msg:''};
 
 /* ======================= 4. RECHENKERN ======================= */
 const isCost=o=>o.type!=='unbekannt';
-const grossOf=o=>isCost(o)?o.amt:0;
+const grossOf=o=>isCost(o)?(F(o.f).staff?o.amt/(1+F(o.f).aa):o.amt):0;
+const debitOf=o=>isCost(o)?grossOf(o):o.amt;
+const aaPaid=f=>f.staff?0:f.aa;
 const netOf=o=>isCost(o)?o.amt/(1+F(o.f).aa):0;
 const costOf=o=>grossOf(o)-netOf(o);
-function base(f){const m=MAN[f.id];return m?{p:m.p,d:m.d,man:true,t:m.t}:{p:f.price,d:f.pdate,man:false}}
+function base(f){const m=MAN[f.id]&&MAN[f.id].d>=f.pdate?MAN[f.id]:null;return m?{p:m.p,d:m.d,man:true,t:m.t}:{p:f.price,d:f.pdate,man:false}}
 const qDay=q=>ymd(q.t,dfNY);
 const fresh=(q,b)=>q&&typeof q.dp==='number'&&typeof q.t==='number'&&qDay(q)>b.d;
 const isLive=()=>live.state==='live';
@@ -670,7 +685,7 @@ function navPts(f){
   ORD.filter(o=>o.f===f.id&&isCost(o)).forEach(o=>m.set(o.d,{v:o.p/(1+f.aa),at:Date.parse(o.d+'T21:00:00Z')}));
   f.extra.forEach(([d,p])=>m.set(d,{v:p,at:Date.parse(d+'T21:00:00Z')}));
   m.set(f.pdate,{v:f.price,at:f.ptime?Date.parse(f.ptime):Date.parse(f.pdate+'T21:00:00Z')});
-  const mm=MAN[f.id];if(mm)m.set(mm.d,{v:mm.p,at:mm.t});
+  const mm=MAN[f.id];if(mm&&mm.d>=f.pdate)m.set(mm.d,{v:mm.p,at:mm.t});
   return [...m.entries()].map(([d,o])=>({t:ts(d),at:o.at,d,v:o.v})).sort((a,b)=>a.at-b.at);
 }
 function interp(pts,t){if(t<=pts[0].t)return pts[0].v;for(let i=1;i<pts.length;i++)if(t<=pts[i].t){const a=pts[i-1],b=pts[i];return a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t)}return pts[pts.length-1].v}
@@ -878,6 +893,11 @@ function renderHeader(){
   animNum($('#heroVal'),T.v,v=>eur(v));
   const bank=T.v-T.inv,real=T.v-T.gross;
   const today=isLive()&&Math.abs(T.v-T.bv)>0.005?`<div class="chip">Seit letztem offiziellen Kurs<b class="${T.v>=T.bv?'pos':'neg'}">${dE(T.v-T.bv)} · ${pct((T.v/T.bv-1)*100)}</b></div>`:`<div class="chip">Zum Vortag (Bank, ${BANK.asOf.slice(0,6)})<b class="${BANK.prevAbs>=0?'pos':'neg'}">${dE(BANK.prevAbs)} · ${pct(BANK.prevPct)}</b></div>`;
+  {const off=T.bv-BANK.v,since=T.v-BANK.v,pv=BANK.v-BANK.prevAbs;
+   $('#heroRecon').innerHTML=`<span>Deka-App ${BANK.asOf.slice(0,6)} ${BANK.time||''}: <b>${eur(BANK.v)}</b> · Vortag <b class="${BANK.prevAbs>=0?'pos':'neg'}">${dE(BANK.prevAbs)}</b></span>`+
+   `<span>Abgleich App ↔ Bank: <b class="${Math.abs(off)<1?'ok':'warn'}">${Math.abs(off)<0.5?'✓ deckungsgleich':dE(off)}</b>${Math.abs(off)>=1?' (neuere Kurse in der App)':''}</span>`+
+   (isLive()&&Math.abs(since-off)>0.5?`<span>Live seit Bankstand: <b class="${since-off>=0?'pos':'neg'}">${dE(since-off)}</b></span>`:'')+
+   `<span style="opacity:.75">Vortageswert laut Bank ${eur(pv)}</span>`}
   $('#heroChips').innerHTML=today+`<div class="chip">Seit Kauf (wie Bank)<b class="${bank>=0?'pos':'neg'}">${dE(bank)} · ${pct(bank/T.inv*100)}</b></div><div class="chip">Inkl. Kaufkosten<b class="${real>=0?'pos':'neg'}">${dE(real)} · ${pct(real/T.gross*100)}</b></div>`;
   const m=mkt();$('#mktStat').innerHTML=`<span class="dot" style="background:${m.open?'#3ddc97':'#ffd166'}"></span>`+esc(m.open?('US-Börse offen'+(m.early?' (verkürzt bis 19:00)':' bis 22:00 Uhr')):m.hol?'US-Börse heute geschlossen (Feiertag)':m.wk?'Wochenende – US-Börse geschlossen':m.pre?'US-Börse öffnet um 15:30 Uhr':'US-Börse geschlossen – öffnet nächsten Handelstag 15:30 Uhr');
 }
@@ -911,14 +931,14 @@ function renderDepot(){
   const items=FUNDS.map(f=>({d:next(f.plan.day),f}));
   $('#nextList').innerHTML=items.sort((a,b)=>a.d-b.d).map(({d,f})=>{const days=Math.ceil((d-now)/DAY),p=posVal(f).p;
     return `<li class="ord"><div><b>${esc(f.short)}</b><span class="tag${f.id==='etf'?' vl':''}">${esc(f.plan.lbl)}</span><div class="small mute">${d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})} · in ${days} Tagen · ≈ ${nf(3).format(f.plan.amt/p)} Stück zum heutigen Kurs</div></div><div class="r"><b class="num">${eur(f.plan.debit)}</b><div class="small mute">Anlage ${eur(f.plan.amt)}</div></div></li>`}).join('')+
-   `<li class="ord"><div><b>Lastschriften pro Monat</b><div class="small mute">davon ${eur(250+40)} angelegt (VL meist vom Arbeitgeber)</div></div><div class="r"><b class="num">${eur(129.69+131.56+40.40)}</b></div></li>`;
+   `<li class="ord"><div><b>Lastschriften pro Monat</b><div class="small mute">Sparpläne ohne Ausgabeaufschlag, VL meist vom Arbeitgeber</div></div><div class="r"><b class="num">${eur(125+125+40.40)}</b></div></li>`;
 }
 let fFund='all',fTyp='all';
 function renderOrders(){
   const g=ORD.reduce((a,o)=>a+grossOf(o),0),c=ORD.reduce((a,o)=>a+costOf(o),0);
   $('#ordStats').innerHTML=`<div><span>Orders</span><b>${ORD.length}</b></div><div><span>Lastschriften gesamt</span><b>${eur(g)}</b></div><div><span>davon Kosten</span><b class="dn">${eur(c)}</b></div><div><span>Ø Kaufkurs-Verlust</span><b>${pct((totals().v/totals().inv-1)*100)}</b></div><div><span>Erste Order</span><b>07.08.2026</b></div><div><span>Stück gesamt</span><b>${nf(3).format(FUNDS.reduce((a,f)=>a+f.shares,0))}</b></div>`;
-  $('#ordFund').innerHTML='<thead><tr><th>Fonds</th><th class="n">Käufe</th><th class="n">Ø Kauf*</th><th class="n">Kurs heute</th><th class="n">Abstand</th></tr></thead><tbody>'+FUNDS.map(f=>{const os=ORD.filter(o=>o.f===f.id),buys=os.filter(isCost),sh=buys.reduce((a,o)=>a+o.qty,0),avgG=buys.reduce((a,o)=>a+o.amt,0)/sh,p=posVal(f).p;return `<tr><td><b style="color:${f.col}">${esc(f.short)}</b><div class="note">${nf(3).format(f.shares)} Stück · erste Order ${dDE(os[0].d)}</div></td><td class="n">${os.length}</td><td class="n">${eur(avgG)}</td><td class="n">${eur(p,f.id==='etf'?3:2)}</td><td class="n ${ud(p-avgG)}">${pct((p/avgG-1)*100,1)}</td></tr>`}).join('')+'</tbody><tfoot><tr><td colspan="5" class="note">*Ø Kaufpreis je Anteil inkl. Ausgabeaufschlag/Kaufkosten – also das, was du wirklich pro Anteil bezahlt hast.</td></tr></tfoot>';
-  const months={};ORD.forEach(o=>{const k=o.d.slice(0,7);(months[k]=months[k]||{gc:0,fid:0,etf:0})[o.f]+=o.amt});
+  $('#ordFund').innerHTML='<thead><tr><th>Fonds</th><th class="n">Käufe</th><th class="n">Ø Kauf*</th><th class="n">Kurs heute</th><th class="n">Abstand</th></tr></thead><tbody>'+FUNDS.map(f=>{const os=ORD.filter(o=>o.f===f.id),buys=os.filter(isCost),sh=buys.reduce((a,o)=>a+o.qty,0),avgG=buys.reduce((a,o)=>a+grossOf(o),0)/sh,p=posVal(f).p;return `<tr><td><b style="color:${f.col}">${esc(f.short)}</b><div class="note">${nf(3).format(f.shares)} Stück · erste Order ${dDE(os[0].d)}</div></td><td class="n">${os.length}</td><td class="n">${eur(avgG)}</td><td class="n">${eur(p,f.id==='etf'?3:2)}</td><td class="n ${ud(p-avgG)}">${pct((p/avgG-1)*100,1)}</td></tr>`}).join('')+'</tbody><tfoot><tr><td colspan="5" class="note">*Ø Kaufpreis je Anteil inkl. Ausgabeaufschlag/Kaufkosten – also das, was du wirklich pro Anteil bezahlt hast.</td></tr></tfoot>';
+  const months={};ORD.forEach(o=>{const k=o.d.slice(0,7);(months[k]=months[k]||{gc:0,fid:0,etf:0})[o.f]+=debitOf(o)});
   const mk=Object.keys(months).sort(),mxm=Math.max(...mk.map(k=>months[k].gc+months[k].fid+months[k].etf));
   $('#ordMonths').innerHTML=mk.map(k=>{const m=months[k],s=m.gc+m.fid+m.etf;return `<div class="hbar"><span>${MON[+k.slice(5)-1].slice(0,3)} ${k.slice(2,4)}</span><div class="tr">${FUNDS.map(f=>`<i style="width:${(m[f.id]/mxm*100).toFixed(2)}%;background:${f.col}"></i>`).join('')}</div><b>${nf(0).format(s)} €</b></div>`}).join('')+`<div class="legend" style="margin-top:8px">${FUNDS.map(f=>`<span style="--c:${f.col}">${esc(f.short)}</span>`).join('')}</div>`;
   $('#fFund').innerHTML=[['all','Alle Fonds'],...FUNDS.map(f=>[f.id,f.short])].map(([k,l])=>`<button data-ff="${k}" class="${fFund===k?'on':''}">${esc(l)}</button>`).join('');
@@ -926,11 +946,11 @@ function renderOrders(){
   const list=ORD.filter(o=>(fFund==='all'||o.f===fFund)&&(fTyp==='all'||o.type===fTyp)).sort((a,b)=>b.d.localeCompare(a.d));
   let html='',cur='';
   list.forEach(o=>{const f=F(o.f),k=o.d.slice(0,7),now=posVal(f).p,buyNav=o.p/(1+(isCost(o)?f.aa:0));
-    if(k!==cur){if(cur)html+='</ul></div>';cur=k;const sum=list.filter(x=>x.d.startsWith(k)).reduce((a,x)=>a+x.amt,0);html+=`<div class="mh row"><span>${MON[+k.slice(5)-1]} ${k.slice(0,4)}</span><span>${eur(sum)}</span></div><div class="card" style="padding:4px 16px"><ul class="list">`}
+    if(k!==cur){if(cur)html+='</ul></div>';cur=k;const sum=list.filter(x=>x.d.startsWith(k)).reduce((a,x)=>a+debitOf(x),0);html+=`<div class="mh row"><span>${MON[+k.slice(5)-1]} ${k.slice(0,4)}</span><span>${eur(sum)}</span></div><div class="card" style="padding:4px 16px"><ul class="list">`}
     const tg=o.type==='VL-Zahlung'?'vl':o.type==='unbekannt'?'unk':'';
     html+=`<li class="ord"><div><b style="color:${f.col}">${esc(f.short)}</b><span class="tag ${tg}">${o.type==='unbekannt'?'Unbekannt':o.type}</span><div class="small mute">${dDE(o.d)} · ${nf(3).format(o.qty)} Stück à ${eur(o.p)} · Unterdepot ${o.sub}</div>
-      ${o.type==='unbekannt'?'<div class="note">Gutschrift ohne Lastschrift – zählt nicht als Einzahlung. Wahrscheinlich Wiederanlage oder Bonusanteile.</div>':`<div class="note">angelegt ${eur(netOf(o))} · ${f.costLbl} ${eur(costOf(o))} · heute ${eur(o.qty*now)}</div>`}</div>
-      <div class="r"><b class="num">${eur(o.amt)}</b><div class="small ${ud(now-buyNav)}">${pct((now/buyNav-1)*100)}</div></div></li>`});
+      ${o.type==='unbekannt'?'<div class="note">Gutschrift ohne Lastschrift – zählt nicht als Einzahlung. Wahrscheinlich Wiederanlage oder Bonusanteile.</div>':`<div class="note">${f.staff?`abgebucht ${eur(netOf(o))} · kein Ausgabeaufschlag (Mitarbeiter, gespart ${eur(o.amt-netOf(o))}) · Depot-Ausweis ${eur(o.amt)}`:`angelegt ${eur(netOf(o))} · ${f.costLbl} ${eur(costOf(o))}`} · heute ${eur(o.qty*now)}</div>`}</div>
+      <div class="r"><b class="num">${eur(debitOf(o))}</b><div class="small ${ud(now-buyNav)}">${pct((now/buyNav-1)*100)}</div></div></li>`});
   if(cur)html+='</ul></div>';
   $('#ordList').innerHTML=html||'<div class="card mute">Keine Orders für diesen Filter.</div>';
 }
@@ -991,7 +1011,7 @@ const REGN={US:'USA',EU:'Europa',AS:'Asien o. Japan',JP:'Japan',OT:'Sonstige/Kas
 function renderAnalyse(){
   const T=totals(),bank=T.v-T.inv,real=T.v-T.gross;
   $('#truth').innerHTML=`<div><span>Sparkassen-Sicht</span><b class="${ud(bank)}">${pct(bank/T.inv*100)}</b><span>${dE(bank)} auf ${eur(T.inv)}</span></div><div><span>Dein echtes Geld</span><b class="${ud(real)}">${pct(real/T.gross*100)}</b><span>${dE(real)} auf ${eur(T.gross)}</span></div>`;
-  $('#truthTxt').textContent=`Die Bank rechnet ab dem Anlagebetrag ohne Ausgabeaufschlag; tatsächlich abgebucht wurden ${eur(T.gross)}. Bis zur schwarzen Null fehlen nach Bank-Sicht ${pct((T.inv/T.v-1)*100)}, gemessen an deinem echten Geld ${pct((T.gross/T.v-1)*100)}.`;
+  $('#truthTxt').textContent=`Bei GlobalChampions und Global Technology zahlst du als Mitarbeiter keinen Ausgabeaufschlag – abgebucht wurde genau der Anlagebetrag. Der kleine Unterschied entsteht nur durch die Kaufkosten beim ETF (≈ 1 %). Insgesamt abgebucht: ${eur(T.gross)}. Bis zur schwarzen Null fehlen nach Bank-Sicht ${pct((T.inv/T.v-1)*100)}, gemessen an deinem echten Geld ${pct((T.gross/T.v-1)*100)}.`;
   const rm=riskMetrics();
   if(rm){renderRC(rm);$('#riskKv').innerHTML=`<div><span>Schwankung p. a. (Volatilität)</span><b>${nf(1).format(rm.vol*100)} %</b></div><div><span>Max. Rückgang seit Start</span><b class="dn">${pct(rm.mdd*100,1)}</b></div><div><span>Abstand zum Hoch</span><b class="${ud(rm.cur)}">${pct(rm.cur*100,1)}</b></div>
       <div><span>Bester Tag</span><b class="up">${pct(rm.best*100)}</b></div><div><span>Schlechtester Tag</span><b class="dn">${pct(rm.worst*100)}</b></div><div><span>Typ. Tagesrisiko (95 %)</span><b>${eur(Math.abs(rm.var95)*T.v,0)}</b></div>`;
@@ -1000,10 +1020,10 @@ function renderAnalyse(){
   else{renderRC(null);$('#riskKv').innerHTML='';$('#riskTxt').textContent='Volatilität, maximaler Rückgang, beste und schlechteste Tage sowie die Korrelation werden aus der Kurshistorie berechnet – bitte unter „Einrichten → 2“ Twelve Data aktivieren.';$('#corr').innerHTML=''}
   const sect={},reg={};FUNDS.forEach(f=>{const v=posVal(f).v;Object.entries(f.sect).forEach(([k,x])=>sect[k]=(sect[k]||0)+v*x/100);Object.entries(f.reg).forEach(([k,x])=>reg[k]=(reg[k]||0)+v*x/100)});
   $('#sectBars').innerHTML=bars(sect,SECN);$('#regBars').innerHTML=bars(reg,REGN);
-  let tc=0;const rows=FUNDS.map(f=>{const v=posVal(f).v,ac=fundCost(f),run=v*f.ter/100;tc+=run;return `<tr><td><b style="color:${f.col}">${esc(f.short)}</b><div class="note">${f.costLbl} ${nf(2).format(f.aa*100)} % · lfd. ${nf(2).format(f.ter)} % p.a.</div></td><td class="n">${eur(ac)}</td><td class="n">${eur(run)}</td><td class="n hide-s">${eur(run*10+ac,0)}</td></tr>`});
+  let tc=0;const rows=FUNDS.map(f=>{const v=posVal(f).v,ac=fundCost(f),run=v*f.ter/100;tc+=run;return `<tr><td><b style="color:${f.col}">${esc(f.short)}</b><div class="note">${f.costLbl} ${f.staff?'0 % (Mitarbeiter, regulär '+nf(2).format(f.aa*100)+' %)':nf(2).format(f.aa*100)+' %'} · lfd. ${nf(2).format(f.ter)} % p.a.</div></td><td class="n">${eur(ac)}</td><td class="n">${eur(run)}</td><td class="n hide-s">${eur(run*10+ac,0)}</td></tr>`});
   $('#costTable').innerHTML=`<thead><tr><th>Fonds</th><th class="n">Schon bezahlt</th><th class="n">Lfd. p. a.</th><th class="n hide-s">10 Jahre*</th></tr></thead><tbody>${rows.join('')}<tr><td><b>Gesamt</b></td><td class="n"><b>${eur(T.cost)}</b></td><td class="n"><b>${eur(tc)}</b></td><td class="n hide-s"><b>${eur(tc*10+T.cost,0)}</b></td></tr></tbody>`;
-  const yrPlan=125*12*(F('gc').aa+F('fid').aa)+40*12*F('etf').aa;
-  $('#costCallout').innerHTML=`Die Sparpläne kosten zusätzlich rund <b>${eur(yrPlan,0)} pro Jahr</b> an Aufschlägen (aus 261,25 € Lastschrift werden 250 € angelegt). Die laufenden Kosten von ${eur(tc,0)} im Jahr stecken bereits im Kurs. *10 Jahre: bisherige Aufschläge + laufende Kosten auf den heutigen Bestand, ohne Wachstum. Als Sparkassen-Mitarbeiter lohnt sich die Frage nach Mitarbeiterkonditionen ohne Ausgabeaufschlag.`;
+  const yrPlan=125*12*(aaPaid(F('gc'))+aaPaid(F('fid')))+40*12*aaPaid(F('etf')),saved=ORD.filter(o=>isCost(o)&&F(o.f).staff).reduce((a,o)=>a+o.amt-netOf(o),0);
+  $('#costCallout').innerHTML=`Als Mitarbeiter zahlst du bei GlobalChampions und Global Technology <b>keinen Ausgabeaufschlag</b> – das hat dir bisher rund <b>${eur(saved,0)}</b> gespart (laut Depot wären es 3,75 % bzw. 5,25 % gewesen). Verbleibende Kaufkosten: nur beim MSCI World ETF, rund ${eur(yrPlan,0)} pro Jahr auf die VL-Raten. Die laufenden Kosten von ${eur(tc,0)} im Jahr fallen trotzdem an; sie stecken bereits im Kurs. *10 Jahre: bisherige Kaufkosten + laufende Kosten auf den heutigen Bestand, ohne Wachstum.`;
   const L=lookThrough(),top10=L.slice(0,10).reduce((a,x)=>a+x.v,0),semi=['NVDA','TSM','AVGO','ASML','TXN','SMSN','MU','AMD','MCHP','ASMPT','AMAT','LRCX','INTC','IFX'].reduce((a,k)=>a+(L.find(x=>x.k===k)?.v||0),0);
   const hhi=L.reduce((a,x)=>a+(x.v/T.v)**2,0);
   $('#klKv').innerHTML=`<div><span>Top-10-Aktien (Durchschau)</span><b>${nf(0).format(top10/T.v*100)} %</b></div><div><span>Halbleiter &amp; Chips</span><b>${nf(0).format(semi/T.v*100)} %</b></div><div><span>Reiner Tech-Fonds</span><b>${nf(0).format(posVal(F('fid')).v/T.v*100)} %</b></div><div><span>Effektive Anzahl Aktien*</span><b>≈ ${nf(0).format(1/hhi)}</b></div><div><span>Ø laufende Kosten</span><b>${nf(2).format(tc/T.v*100)} % p.a.</b></div><div><span>Anteil USA</span><b>${nf(0).format((reg.US||0)/T.v*100)} %</b></div>`;
@@ -1025,13 +1045,13 @@ let fAll=false;
 function renderSheet(){
   const f=openF;if(!f)return;const p=posVal(f),inv=f.shares*f.avg,g=p.v-inv,gross=fundGross(f),cost=fundCost(f),dec=f.id==='etf'?3:2;
   $('#fFacts').innerHTML=FACTS[f.id].map(([l,v])=>`<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
-  $('#fKind').textContent=f.kind;$('#fName').textContent=f.name;$('#fIsin').textContent='ISIN '+f.isin+' · WKN '+f.wkn+' · '+f.venue;
+  $('#fKind').textContent=f.kind;$('#fName').textContent=f.name;$('#fIsin').textContent='ISIN '+f.isin+' · WKN '+f.wkn+' · '+f.venue+(f.derived&&!base(f).man?' · Kurs '+f.derived:'');
   $('#fPrice').textContent=eur(p.p,dec);
   $('#fChips').innerHTML=`<div class="chip">Kursstand<b>${p.est?'Live '+pct(p.r*100):(base(f).man?'nachgetragen ':'')+dDE(base(f).d)}</b></div><div class="chip">Einstandskurs<b>${eur(f.avg)}</b></div><div class="chip">Abstand<b class="${g>=0?'pos':'neg'}">${pct((p.p/f.avg-1)*100)}</b></div>`;
   renderSheetChart();
   $('#fKv').innerHTML=`<div><span>Wert</span><b>${eur(p.v)}</b></div><div><span>Stück</span><b>${nf(3).format(f.shares)}</b></div><div><span>Gewinn/Verlust (Bank)</span><b class="${ud(g)}">${dE(g)}</b></div>
     <div><span>Angelegt (Bank)</span><b>${eur(inv)}</b></div><div><span>Abgebucht inkl. Kosten</span><b>${eur(gross)}</b></div><div><span>Echt G/V</span><b class="${ud(p.v-gross)}">${pct((p.v/gross-1)*100)}</b></div>
-    <div><span>${f.costLbl}</span><b>${nf(2).format(f.aa*100)} % · ${eur(cost)}</b></div><div><span>Laufende Kosten</span><b>${nf(2).format(f.ter)} % p.a.</b></div><div><span>${esc(f.plan.lbl)}</span><b>${eur(f.plan.amt)} / Monat</b></div>
+    <div><span>${f.costLbl}</span><b>${f.staff?'0 % (Mitarbeiter)':nf(2).format(f.aa*100)+' % · '+eur(cost)}</b></div><div><span>Laufende Kosten</span><b>${nf(2).format(f.ter)} % p.a.</b></div><div><span>${esc(f.plan.lbl)}</span><b>${eur(f.plan.amt)} / Monat</b></div>
     <div><span>Break-even Kurs (Bank)</span><b>${eur(f.avg)}</b></div><div><span>Break-even inkl. Kosten</span><b>${eur(gross/f.shares)}</b></div><div><span>Nötiges Plus</span><b>${pct((gross/f.shares/p.p-1)*100,1)}</b></div>`;
   $('#fLots').innerHTML=f.lots?'<h3 style="margin-top:16px">Unterdepots</h3><ul class="list">'+f.lots.map(([n,l,s])=>`<li class="ord"><div><b>${n}</b> <span class="mute">${esc(l)}</span></div><div class="r num">${nf(3).format(s)} Stück · ${eur(s*p.p)}</div></li>`).join('')+'</ul>':'';
   const b=base(f),cw=f.core.reduce((a,h)=>a+h[1],0);
@@ -1049,7 +1069,7 @@ function renderSheet(){
   $('#fHoldFoot').textContent=`Angezeigt: ${f.all.length} von ${nf(0).format(f.positions)} Positionen mit zusammen ${nf(1).format(Math.min(sum,100))} % des Fonds. Kurse ohne Live-Daten: Schluss 25.11.; Werte ohne US-Notierung haben keinen Live-Kurs.`;
   queueVisible(shown.map(h=>h.k));
   renderFundRisk(f);
-  $('#fOrders').innerHTML=ORD.filter(o=>o.f===f.id).sort((a,b)=>b.d.localeCompare(a.d)).map(o=>{const bn=o.p/(1+(isCost(o)?f.aa:0));return `<li class="ord"><div><b>${dDE(o.d)}</b><span class="tag ${o.type==='VL-Zahlung'?'vl':o.type==='unbekannt'?'unk':''}">${o.type==='unbekannt'?'Unbekannt':o.type}</span><div class="small mute">${nf(3).format(o.qty)} Stück à ${eur(o.p)}</div></div><div class="r"><b class="num">${eur(o.amt)}</b><div class="small ${ud(p.p-bn)}">${pct((p.p/bn-1)*100)}</div></div></li>`}).join('');
+  $('#fOrders').innerHTML=ORD.filter(o=>o.f===f.id).sort((a,b)=>b.d.localeCompare(a.d)).map(o=>{const bn=o.p/(1+(isCost(o)?f.aa:0));return `<li class="ord"><div><b>${dDE(o.d)}</b><span class="tag ${o.type==='VL-Zahlung'?'vl':o.type==='unbekannt'?'unk':''}">${o.type==='unbekannt'?'Unbekannt':o.type}</span><div class="small mute">${nf(3).format(o.qty)} Stück à ${eur(o.p)}</div></div><div class="r"><b class="num">${eur(debitOf(o))}</b><div class="small ${ud(p.p-bn)}">${pct((p.p/bn-1)*100)}</div></div></li>`}).join('');
 }
 function renderSheetChart(){const f=openF;if(!f)return;const dec=f.id==='etf'?3:2;
   $('#fRangeSeg').innerHTML=segHtml(FRANGES,fRange,'fr');document.querySelectorAll('#fTypeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===fType));
@@ -1142,7 +1162,7 @@ const ED=[
   big:()=>[pct(novChanges().fid,1),'Global Technology seit 16.11.'],
   body:()=>{const c=novChanges(),T=totals(),fid=F('fid'),gc=F('gc');
     return P(`Gemessen an den offiziellen Preisen hat Global Technology seit dem Sparplankauf am 16.11. ${pct(c.fid,1)} verloren, GlobalChampions ${pct(c.gc,1)}, der MSCI-World-ETF seit der VL-Zahlung am 13.11. ${pct(c.etf,1)}. Der Unterschied erklärt sich aus der Zusammensetzung: Der Fidelity-Fonds ist zu rund 69 % Technologie und hält allein knapp 10 % TSMC – er reagiert auf die Halbleiter-Korrektur am stärksten.`)+
-    H4('Dein Stand')+factsHtml([['Depotwert',eur(T.v)],['Seit Kauf (Bank)',dE(T.v-T.inv),ud(T.v-T.inv)],['Inkl. Ausgabeaufschläge',dE(T.v-T.gross),ud(T.v-T.gross)],['Bezahlte Kaufkosten',eur(T.cost)]])+
+    H4('Dein Stand')+factsHtml([['Depotwert',eur(T.v)],['Seit Kauf (Bank)',dE(T.v-T.inv),ud(T.v-T.inv)],['Inkl. Kaufkosten',dE(T.v-T.gross),ud(T.v-T.gross)],['Bezahlte Kaufkosten',eur(T.cost)]])+
     H4('Der Sparplan-Effekt')+P(`Für 125 € bekommst du heute ${nf(3).format(125/posVal(fid).p)} Anteile Global Technology – im August waren es nur ${nf(3).format(125/(100.10/1.0525))}. Bei GlobalChampions sind es ${nf(3).format(125/posVal(gc).p)} statt ${nf(3).format(125/(467.74/1.0375))}. Fallende Kurse senken deinen Durchschnittspreis; erholt sich der Markt, profitieren gerade diese günstigeren Anteile.`)}}
 ];
 function anSummary(){const ex={};lookThrough().forEach(x=>ex[x.k]=x.v);
@@ -1255,11 +1275,11 @@ const FUNDTXT={
  gc:{h:'Fonds-Porträt: Deka-GlobalChampions – Weltmarktführer im Paket',tag:'Aktiv gemanagter Weltaktienfonds',
   strat:'Der Deka-GlobalChampions CF ist ein aktiv gemanagter Aktienfonds, der weltweit in große, etablierte Unternehmen mit starker Marktstellung investiert. Neben den US-Technologieriesen hält er klassische Qualitätswerte wie Nestlé, Roche oder LVMH und – anders als dein MSCI-World-ETF – auch Unternehmen aus Schwellenländern wie Indien, Brasilien und China (z. B. HDFC Bank, Petrobras, Tencent).',
   plus:['Breite Streuung über rund 140 Unternehmen, Branchen und Regionen','Auch Schwellenländer enthalten – ergänzt deinen MSCI-World-ETF','Aktive Auswahl kann in Schwächephasen gezielt umschichten'],
-  minus:['Laufende Kosten von 1,45 % pro Jahr plus 3,75 % Ausgabeaufschlag','Ein aktiver Fonds muss nach Kosten erst einmal besser sein als ein Index-ETF','Große Überschneidung mit dem MSCI World bei den Top-Positionen']},
+  minus:['Laufende Kosten von 1,45 % pro Jahr (den Ausgabeaufschlag von 3,75 % zahlst du als Mitarbeiter nicht)','Ein aktiver Fonds muss nach Kosten erst einmal besser sein als ein Index-ETF','Große Überschneidung mit dem MSCI World bei den Top-Positionen']},
  fid:{h:'Fonds-Porträt: Fidelity Global Technology – die volle Ladung Tech',tag:'Aktiv gemanagter Technologiefonds',
   strat:'Der Fidelity Global Technology Fund investiert gezielt in Technologieunternehmen weltweit: Halbleiter, Software, Internet und Hardware. Rund 69 % stecken im Sektor Informationstechnologie, weitere knapp 15 % in Kommunikationsdiensten wie Alphabet und Meta. Größte Einzelposition ist TSMC mit fast 10 %, danach folgen Microsoft und Apple.',
   plus:['Konzentriert auf einen der wachstumsstärksten Sektoren der Weltwirtschaft','Erfahrenes, großes Fondsmanagement mit gut 33 Mrd. € Volumen','Breiter als reine US-Tech-Indizes: Taiwan, Niederlande, Korea, Japan'],
-  minus:['Klumpenrisiko: ein einziger Sektor, stark zinsempfindlich','Höchste Kosten deines Depots: 1,89 % pro Jahr plus 5,25 % Aufschlag','Hat in der November-Korrektur am stärksten verloren']},
+  minus:['Klumpenrisiko: ein einziger Sektor, stark zinsempfindlich','Höchste laufende Kosten deines Depots: 1,89 % pro Jahr (Ausgabeaufschlag entfällt für dich)','Hat in der November-Korrektur am stärksten verloren']},
  etf:{h:'Fonds-Porträt: Deka MSCI World ETF – der Weltmarkt zum kleinen Preis',tag:'Passiver Index-ETF',
   strat:'Der Deka MSCI World UCITS ETF bildet den MSCI World nach: rund 1.280 große und mittelgroße Unternehmen aus 23 Industrieländern, gewichtet nach Börsenwert. Er kauft die Aktien physisch und vollständig, schüttet Dividenden quartalsweise aus und kostet nur 0,30 % im Jahr. Über ihn laufen auch deine vermögenswirksamen Leistungen.',
   plus:['Niedrigste Kosten in deinem Depot: 0,30 % pro Jahr','Maximal breit gestreut, keine Abhängigkeit von Fondsmanager-Entscheidungen','Börsentäglich handelbar mit laufendem Kurs'],
@@ -1271,7 +1291,7 @@ function fundArticle(f){const T=FUNDTXT[f.id];return {id:'ed-f-'+f.id,d:'2026-11
     return H4('Strategie')+P(T.strat)+
       H4('Was drinsteckt')+P(`Die fünf größten Positionen: ${top.map(h=>`${esc(REG[h.k].n)} (${nf(2).format(h.w)} %)`).join(', ')}. Die zehn größten machen ${nf(1).format(f.all.slice(0,10).reduce((a,h)=>a+h.w,0))} % aus, insgesamt hält der Fonds rund ${nf(0).format(f.positions)} Werte. Stärkste Branchen: ${sec.map(([k,v])=>`${SECN[k]} ${nf(1).format(v)} %`).join(', ')}; USA-Anteil ${nf(1).format(f.reg.US)} %.`)+
       H4('Deine Position')+factsHtml([['Stück',nf(3).format(f.shares)],['Wert',eur(p.v)],['Einstandskurs',eur(f.avg)],['Kurs',eur(p.p,f.id==='etf'?3:2)],['G/V (Bank)',dE(p.v-inv),ud(p.v-inv)],['G/V inkl. Kosten',dE(p.v-gross),ud(p.v-gross)],['Bezahlte '+f.costLbl,eur(fundCost(f))],['Laufende Kosten p. a.',eur(p.v*f.ter/100)]])+
-      (f.id!=='etf'?H4('Kosten im Vergleich')+P(`Gegenüber deinem MSCI-World-ETF kostet dieser Fonds jährlich ${nf(2).format(f.ter-etf.ter)} Prozentpunkte mehr – auf deinen heutigen Bestand rund <b>${eur(diff,0)} pro Jahr</b>, über zehn Jahre ohne Wachstum gut ${eur(diff*10,0)}. Dazu kommt der Ausgabeaufschlag auf jede Sparrate. Dieser Vorsprung muss vom Fondsmanagement erst einmal erwirtschaftet werden.`):'')+
+      (f.id!=='etf'?H4('Kosten im Vergleich')+P(`Gegenüber deinem MSCI-World-ETF kostet dieser Fonds jährlich ${nf(2).format(f.ter-etf.ter)} Prozentpunkte mehr – auf deinen heutigen Bestand rund <b>${eur(diff,0)} pro Jahr</b>, über zehn Jahre ohne Wachstum gut ${eur(diff*10,0)}. Den Ausgabeaufschlag zahlst du als Mitarbeiter nicht – die laufenden Kosten aber schon. Dieser Vorsprung muss vom Fondsmanagement erst einmal erwirtschaftet werden.`):'')+
       H4('Stärken')+`<ul class="bul">${T.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+H4('Risiken')+`<ul class="bul">${T.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+
       P('<span class="mute">Sachliche Einordnung, keine Anlageberatung.</span>')}}}
 // Aktien-Porträts
@@ -1369,11 +1389,11 @@ function addNews(arr,sym){const seen=new Set((NW.items||[]).map(n=>n.h.toLowerCa
 
 /* ======================= PROFI-MODULE ======================= */
 const FACTS={
- gc:[['Fondsgesellschaft','Deka Investment GmbH'],['Auflage','27.12.2006'],['Fondsvolumen','ca. 15–16 Mrd. €'],['Positionen','≈ 142 Aktien'],['Laufende Kosten','1,45 % p. a.'],['Ausgabeaufschlag','3,75 %'],['Ertragsverwendung','ausschüttend'],['Geschäftsjahr','01.12.–30.11.'],['Risikoklasse (SRI)','4 von 7'],['Morningstar','★★★★★'],['Aktienquote','97,4 %'],['Top-10-Anteil','44,6 %']],
- fid:[['Fondsgesellschaft','FIL Investment Management (Lux.)'],['Auflage','01.09.1999'],['Fondsvolumen','33,75 Mrd. € (30.09.2026)'],['Positionen','98 Aktien'],['Laufende Kosten','1,89 % p. a.'],['Ausgabeaufschlag','5,25 %'],['Ertragsverwendung','ausschüttend'],['Geschäftsjahr','01.05.–30.04.'],['Risikoklasse (SRI)','4 von 7'],['Vergleichsindex','MSCI ACWI Information Technology'],['Fondsdomizil','Luxemburg'],['Top-10-Anteil','45,6 %']],
+ gc:[['Fondsgesellschaft','Deka Investment GmbH'],['Auflage','27.12.2006'],['Fondsvolumen','ca. 15–16 Mrd. €'],['Positionen','≈ 142 Aktien'],['Laufende Kosten','1,45 % p. a.'],['Ausgabeaufschlag','3,75 % · für dich 0 %'],['Ertragsverwendung','ausschüttend'],['Geschäftsjahr','01.12.–30.11.'],['Risikoklasse (SRI)','4 von 7'],['Morningstar','★★★★★'],['Aktienquote','97,4 %'],['Top-10-Anteil','44,6 %']],
+ fid:[['Fondsgesellschaft','FIL Investment Management (Lux.)'],['Auflage','01.09.1999'],['Fondsvolumen','33,75 Mrd. € (30.09.2026)'],['Positionen','98 Aktien'],['Laufende Kosten','1,89 % p. a.'],['Ausgabeaufschlag','5,25 % · für dich 0 %'],['Ertragsverwendung','ausschüttend'],['Geschäftsjahr','01.05.–30.04.'],['Risikoklasse (SRI)','4 von 7'],['Vergleichsindex','MSCI ACWI Information Technology'],['Fondsdomizil','Luxemburg'],['Top-10-Anteil','45,6 %']],
  etf:[['Fondsgesellschaft','Deka Investment GmbH'],['Auflage','04.09.2018'],['Fondsvolumen','ca. 5,4 Mrd. €'],['Index','MSCI World (≈ 1.280 Werte)'],['Laufende Kosten (TER)','0,30 % p. a.'],['Kaufkosten bei dir','≈ 1 %'],['Replikation','physisch, vollständig'],['Ertragsverwendung','ausschüttend, quartalsweise'],['Tracking Difference','≈ 0,03 %'],['Fondsdomizil','Deutschland'],['Handel','gettex, Xetra u. a.'],['Top-10-Anteil','≈ 26,6 %']]};
 let EARN=LS.get('earn',{});
-const MACRO=[['2026-11-27','US-Börse verkürzt bis 19:00 Uhr','Black Friday nach Thanksgiving'],['2026-12-09','Zinsentscheid US-Notenbank','Markt rechnet mit Anhebung'],['2026-12-14','VL-Zahlung MSCI World ETF','≈ 40,40 € (meist um den 13./14.)'],['2026-12-15','Sparpläne GlobalChampions & Global Tech','Lastschrift 261,25 €'],['2026-12-17','Zinsentscheid EZB',''],['2026-12-24','US-Börse verkürzt','Heiligabend'],['2026-12-25','US-Börse geschlossen','Weihnachten'],['2027-01-04','Vorabpauschale 2026 fließt zu','Basiszins 3,20 %'],['2027-01-14','VL-Zahlung MSCI World ETF',''],['2027-01-15','Sparpläne GlobalChampions & Global Tech','']];
+const MACRO=[['2026-11-27','US-Börse verkürzt bis 19:00 Uhr','Black Friday nach Thanksgiving'],['2026-12-09','Zinsentscheid US-Notenbank','Markt rechnet mit Anhebung'],['2026-12-14','VL-Zahlung MSCI World ETF','≈ 40,40 € (meist um den 13./14.)'],['2026-12-15','Sparpläne GlobalChampions & Global Tech','Lastschrift 250,00 €'],['2026-12-17','Zinsentscheid EZB',''],['2026-12-24','US-Börse verkürzt','Heiligabend'],['2026-12-25','US-Börse geschlossen','Weihnachten'],['2027-01-04','Vorabpauschale 2026 fließt zu','Basiszins 3,20 %'],['2027-01-14','VL-Zahlung MSCI World ETF',''],['2027-01-15','Sparpläne GlobalChampions & Global Tech','']];
 let _tw={k:'',v:null};
 function dailyPrices(){
   const hasTD=FUNDS.every(f=>fundCurve(f,'1h'));let dates=[],P={},bench=null;
@@ -1577,6 +1597,16 @@ $('#clearTd').addEventListener('click',()=>{CFG.td='';LS.set('td','');HIST={};HA
 $('#manualList').addEventListener('click',e=>{const b=e.target.closest('[data-man]');if(!b)return;const id=b.dataset.man,inp=$('#man-'+id);const v=parseFloat(String(inp.value).replace(/\./g,'').replace(',','.'));
   const f=F(id);if(!(v>0)||v>f.price*3||v<f.price/3){inp.focus();$('#dataStatus').textContent='Bitte einen plausiblen Kurs eintragen.';return}
   MAN[id]={p:v,d:ymd(Date.now()),t:Date.now()};LS.set('manual',MAN);mver++;CURVE={};$('#dataStatus').textContent=f.short+': Kurs '+eur(v,id==='etf'?3:2)+' übernommen.';renderAll()});
+const num=x=>parseFloat(String(x||'').trim().replace(/\s|€/g,'').replace(/\./g,'').replace(',','.'));
+$('#bkSave').addEventListener('click',()=>{const v=num($('#bkV').value),d=num($('#bkP').value),T=totals();
+  if(!(v>T.inv*0.5&&v<T.inv*2)){$('#bkStatus').textContent='Bitte den Gesamtwert aus der Deka-App eintragen (z. B. 14.358,49).';return}
+  const now=new Date(),pa=isNaN(d)?0:d;BANK={...BANK0,asOf:now.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),time:hm(Date.now()),v,prevAbs:pa,prevPct:pa/(v-pa)*100,at:Date.now(),src:'von dir eingetragen'};
+  LS.set('bank',{asOf:BANK.asOf,time:BANK.time,v,prevAbs:BANK.prevAbs,prevPct:BANK.prevPct,at:BANK.at});
+  const off=T.bv-v;$('#bkStatus').textContent=`Übernommen. App-Wert zu offiziellen Kursen ${eur(T.bv)} – Abweichung ${dE(off)}.`+(Math.abs(off)>=1?' Tipp: „GlobalChampions-Kurs daraus ableiten“ gleicht das aus.':'');renderAll()});
+$('#bkCal').addEventListener('click',()=>{const g=F('gc');const rest=FUNDS.filter(f=>f.id!=='gc').reduce((a,f)=>a+f.shares*base(f).p,0);
+  const p=Math.round((BANK.v-rest)/g.shares*100)/100,b=base(g).p;
+  if(!(p>b*0.9&&p<b*1.1)){$('#bkStatus').textContent=`Abgeleiteter Kurs ${eur(p)} weicht mehr als 10 % ab – bitte erst die anderen Kurse nachtragen.`;return}
+  MAN.gc={p,d:ymd(Date.now()),t:BANK.at||Date.now()};LS.set('manual',MAN);mver++;CURVE={};$('#bkStatus').textContent=`GlobalChampions auf ${eur(p)} gesetzt – App und Deka-App stimmen jetzt überein.`;renderAll()});
 $('#clearSnaps').addEventListener('click',()=>{SNAP=[];LS.set('snaps2',SNAP);$('#dataStatus').textContent='Live-Verlauf gelöscht.';renderMain()});
 $('#clearManual').addEventListener('click',()=>{MAN={};LS.set('manual',MAN);mver++;CURVE={};$('#dataStatus').textContent='Nachgetragene Kurse gelöscht.';renderAll()});
 
